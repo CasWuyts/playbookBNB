@@ -3,7 +3,7 @@ id: PB-008
 title: "Coach dashboard: list, search, duplicate, delete, import/export"
 type: feature
 priority: P0
-status: in progress
+status: done
 depends_on: [PB-002, PB-005]
 ---
 
@@ -17,13 +17,13 @@ As a coach, I want one place to see, search and manage all plays, so that I can 
 
 ## Acceptance criteria
 
-- [ ] Coach home lists plays as cards showing title, category, step count and last updated.
-- [ ] Search matches title and description; category filter and sort (newest, oldest, A–Z) work together.
-- [ ] Card actions: Open/Edit, Duplicate, Delete (with confirmation).
-- [ ] Header actions: New play, Export all (downloads JSON), Import JSON (file picker).
-- [ ] Import reports success/error via a visible message and never silently discards existing plays.
-- [ ] Empty state has a clear "Create your first play" CTA; no-results state offers "Clear filters".
-- [ ] Every action updates the list immediately and persists across reload.
+- [x] Coach home lists plays as cards showing title, category, step count and last updated.
+- [x] Search matches title and description; category filter and sort (newest, oldest, A–Z) work together.
+- [x] Card actions: Open/Edit, Duplicate, Delete (with confirmation).
+- [x] Header actions: New play, Export all (downloads JSON), Import JSON (file picker).
+- [x] Import reports success/error via a visible message and never silently discards existing plays.
+- [x] Empty state has a clear "Create your first play" CTA; no-results state offers "Clear filters".
+- [x] Every action updates the list immediately and persists across reload.
 
 ## Implementation notes
 

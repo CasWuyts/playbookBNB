@@ -7,6 +7,7 @@ import {
 } from "./storage.js";
 import { renderEditor } from "./editor.js";
 import { renderPlayDetail } from "./playback.js";
+import { renderCoachDashboard } from "./dashboard.js";
 import {
   ROLES,
   SOFT_GATE_NOTICE,
@@ -249,30 +250,16 @@ function renderCoachHome() {
     })
   );
 
-  viewEl.append(eyebrow, heading, lede, actions, renderCoachOnlyActions(), renderPlaybookSummary(), renderCoachEditList());
+  const dashboardHost = makeElement("div", "dashboard-host");
+  viewEl.append(eyebrow, heading, lede, actions, dashboardHost);
   appendSoftGate();
-}
 
-// Per-play Edit entry (PB-005). Full dashboard list/actions in PB-008.
-function renderCoachEditList() {
-  const plays = getPlays();
-  const wrap = makeElement("section", "preview-section coach-edit-list");
-  wrap.append(makeElement("h2", "section-title", "Edit a play"));
-  if (plays.length === 0) {
-    wrap.append(makeElement("p", "empty-state", "No plays yet. Create your first play."));
-    return wrap;
-  }
-  const list = makeElement("ul", "play-preview-list");
-  for (const play of plays) {
-    const item = makeElement("li", "play-preview");
-    item.append(makeElement("span", "play-preview__title", play.title));
-    const edit = makeButton("Edit", "btn btn--ghost", () => navigate(`/coach/edit/${encodeURIComponent(play.id)}`));
-    edit.setAttribute("aria-label", `Edit ${play.title}`);
-    item.append(edit);
-    list.append(item);
-  }
-  wrap.append(list);
-  return wrap;
+  // PB-008 coach dashboard
+  renderCoachDashboard(dashboardHost, {
+    onNewPlay: () => navigate("/coach/new"),
+    onEdit: (id) => navigate(`/coach/edit/${encodeURIComponent(id)}`),
+    onOpen: (id) => navigate(`/play/${encodeURIComponent(id)}`),
+  });
 }
 
 // ---- Player area ----------------------------------------------------------

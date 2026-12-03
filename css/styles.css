@@ -587,3 +587,26 @@ textarea.field-input, .field textarea { min-height: 72px; resize: vertical; font
 .playback-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .step-indicator { font-weight: 600; }
 .step-note { color: var(--muted); }
+
+
+/* --- Coach dashboard (PB-008) ------------------------------------------- */
+
+.dashboard { display: grid; gap: var(--space-3); }
+.dashboard__header { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between; }
+.dashboard__header-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dashboard__controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.dashboard__search { flex: 1 1 200px; }
+.dashboard__message { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.dashboard__message[data-kind="success"] { border-color: var(--success); color: var(--success); background: #eef7f0; }
+.dashboard__message[data-kind="error"] { border-color: #b00020; color: #b00020; background: #fdecee; }
+.dashboard__message[hidden] { display: none; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); }
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); padding: var(--space-3); display: grid; gap: var(--space-2); }
+.card__title { font-size: 1.05rem; }
+.card__meta { color: var(--muted); font-size: 0.9rem; }
+.card__updated { color: var(--muted); font-size: 0.85rem; }
+.card__actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.btn--danger { border-color: #b00020; color: #b00020; }
+.btn--danger:hover { background: #b00020; color: #fff; }
+.dashboard__empty, .dashboard__no-results { display: grid; gap: var(--space-2); justify-items: start; }
