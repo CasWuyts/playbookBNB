@@ -3,7 +3,7 @@ id: PB-007
 title: "Multi-step plays and step-through playback"
 type: feature
 priority: P1
-status: backlog
+status: in progress
 depends_on: [PB-005, PB-006]
 ---
 

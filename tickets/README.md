@@ -30,7 +30,7 @@ Ticket IDs are `PB-NNN` and are never reused. Dependencies use ticket IDs.
 | [PB-004](PB-004-court-rendering.md) | Responsive SVG court + player/ball/arrow rendering | feature | P0 | done | PB-001, PB-002 |
 | [PB-005](PB-005-play-editor.md) | Play editor: create play, drag players, save | feature | P0 | done | PB-002, PB-004 |
 | [PB-006](PB-006-drawing-tools-undo.md) | Drawing tools (pass/cut/screen) + undo | feature | P1 | done | PB-005 |
-| [PB-007](PB-007-steps-playback.md) | Multi-step plays and step-through playback | feature | P1 | backlog | PB-005, PB-006 |
+| [PB-007](PB-007-steps-playback.md) | Multi-step plays and step-through playback | feature | P1 | in progress | PB-005, PB-006 |
 | [PB-008](PB-008-coach-dashboard.md) | Coach dashboard: list, search, duplicate, delete, import/export | feature | P0 | backlog | PB-002, PB-005 |
 | [PB-009](PB-009-player-view.md) | Player read-only view with step controls | feature | P0 | backlog | PB-004, PB-007 |
 | [PB-010](PB-010-sample-plays.md) | Seed sample plays and onboarding empty states | feature | P1 | backlog | PB-002 |
