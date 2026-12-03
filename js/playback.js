@@ -68,6 +68,7 @@ export function renderPlayDetail(container, play, { readonly = true } = {}) {
   const root = makeElement("div", `play-detail${readonly ? " is-readonly" : ""}`);
   const titleEl = makeElement("h1", "view-title");
   const metaEl = makeElement("p", "view-lede");
+  const descEl = makeElement("p", "play-detail__description");
   const courtHost = makeElement("div", "court-host play-detail__court");
   const controls = makeElement("div", "playback-controls");
   controls.setAttribute("role", "group");
@@ -82,7 +83,7 @@ export function renderPlayDetail(container, play, { readonly = true } = {}) {
   const noteEl = makeElement("p", "step-note");
 
   controls.append(prevBtn, playBtn, nextBtn, skipBtn);
-  root.append(titleEl, metaEl, courtHost, controls, indicator, noteEl);
+  root.append(titleEl, metaEl, descEl, courtHost, controls, indicator, noteEl);
   container.replaceChildren(root);
 
   prevBtn.addEventListener("click", () => { pause(); goto(state.step - 1); });
@@ -105,6 +106,7 @@ export function renderPlayDetail(container, play, { readonly = true } = {}) {
     titleEl.textContent = state.play?.title ?? "Play";
     const cat = state.play?.category ? ` · ${state.play.category}` : "";
     metaEl.textContent = `${total()} step${total() === 1 ? "" : "s"}${cat}`;
+    descEl.textContent = state.play?.description ?? "";
     renderStep(true);
     syncControls();
   }

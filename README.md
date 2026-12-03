@@ -42,6 +42,7 @@ Any static server works, for example `npx serve .`.
 │   ├── editor.js         Play editor: create/edit, drag, drawing tools, undo, multi-step
 │   ├── playback.js       Multi-step play detail + step-through playback (renderPlayDetail)
 │   ├── dashboard.js      Coach dashboard: list/search/filter/sort, duplicate/delete, import/export
+│   ├── player-view.js    Player read-only home: cards, search, filter, no mutation
 │   └── app.js            Entry point, boot, routing and views
 ├── data/
 │   └── seed-plays.json   Sample plays loaded on first run

@@ -8,6 +8,7 @@ import {
 import { renderEditor } from "./editor.js";
 import { renderPlayDetail } from "./playback.js";
 import { renderCoachDashboard } from "./dashboard.js";
+import { renderPlayerDashboard } from "./player-view.js";
 import {
   ROLES,
   SOFT_GATE_NOTICE,
@@ -284,8 +285,12 @@ function renderPlayerHome() {
   );
 
   // No coach-only actions are rendered for players.
-  viewEl.append(eyebrow, heading, lede, actions, renderPlaybookSummary());
+  const home = makeElement("div", "player-home-host");
+  viewEl.append(eyebrow, heading, lede, actions, home);
   appendSoftGate();
+
+  // PB-009 player read-only home (no edit/duplicate/delete)
+  renderPlayerDashboard(home, { onOpen: (id) => navigate(`/play/${encodeURIComponent(id)}`) });
 }
 
 function appendSoftGate() {
@@ -326,6 +331,12 @@ function render() {
 
   // Shared route guard: block coach-only views for players.
   if (!canAccess(route)) {
+    // PB-009: player mode cannot access coach-only routes -> redirect to player home.
+    if (isPlayer()) {
+      navigate(redirectFor(route));
+      updateStatus();
+      return;
+    }
     renderBlocked(route);
     updateStatus();
     return;
