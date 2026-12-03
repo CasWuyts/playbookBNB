@@ -3,7 +3,7 @@ id: PB-006
 title: "Drawing tools (pass/cut/screen) + undo"
 type: feature
 priority: P1
-status: backlog
+status: in progress
 depends_on: [PB-005]
 ---
 
