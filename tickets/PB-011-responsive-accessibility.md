@@ -3,7 +3,7 @@ id: PB-011
 title: "Responsive, touch and accessibility polish"
 type: ux
 priority: P1
-status: backlog
+status: in progress
 depends_on: [PB-005, PB-008, PB-009]
 ---
 
