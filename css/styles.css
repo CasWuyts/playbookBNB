@@ -358,8 +358,8 @@ ul {
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .btn--primary {
-  background: var(--brand);
-  border-color: var(--brand);
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
   color: #fff;
 }
 .btn--primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
@@ -444,7 +444,7 @@ ul {
   /* themeable court colors */
   --court-line-color: #1f252c;
   --court-line-width: 0.5;
-  --court-player-fill: var(--brand, #e8590c);
+  --court-player-fill: var(--brand-dark, #c44709);
   --court-player-stroke: #1f252c;
   --court-player-text: #fff;
   --court-ball-fill: #e8590c;
@@ -547,7 +547,7 @@ textarea.field-input, .field textarea { min-height: 72px; resize: vertical; font
   font-weight: 600;
   cursor: pointer;
 }
-.tool[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tool[aria-pressed="true"] { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
 .tool:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .tool:disabled, .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -576,8 +576,8 @@ textarea.field-input, .field textarea { min-height: 72px; resize: vertical; font
   border: 1px solid var(--line); border-radius: var(--radius-sm);
   background: var(--surface); font: inherit; font-weight: 600; cursor: pointer;
 }
-.step-chip.is-current .step-chip__select { background: var(--brand); border-color: var(--brand); color: #fff; }
-.step-chip__select[aria-current="step"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.step-chip.is-current .step-chip__select { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.step-chip__select[aria-current="step"] { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
 .step-chip__select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .step-strip__controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .step-strip__hint { font-size: 0.9rem; }
@@ -610,3 +610,38 @@ textarea.field-input, .field textarea { min-height: 72px; resize: vertical; font
 .btn--danger { border-color: #b00020; color: #b00020; }
 .btn--danger:hover { background: #b00020; color: #fff; }
 .dashboard__empty, .dashboard__no-results { display: grid; gap: var(--space-2); justify-items: start; }
+
+
+/* --- Responsive, touch + accessibility polish (PB-011) ------------------ */
+
+/* visible keyboard focus for every interactive element */
+:focus-visible { outline: 2px solid var(--brand-dark, #c44709); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--brand-dark, #c44709); outline-offset: 2px; }
+
+/* minimum 44x44px touch targets for primary actions */
+.btn, .tool, .role-choice, .step-chip__select, .field-input { min-height: 44px; }
+.card__actions .btn { min-width: 44px; }
+
+/* touch dragging shouldn't scroll the page */
+.court-host, .court { touch-action: none; }
+.play-detail__court { touch-action: pan-y; }
+
+/* never horizontal scroll; responsive 360 -> 1440 */
+html, body { max-width: 100%; overflow-x: hidden; }
+.app-main, .view, .editor, .dashboard, .card { min-width: 0; }
+.card-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+
+@media (max-width: 420px) {
+  .view-actions, .dashboard__header-actions, .step-strip__controls, .card__actions { width: 100%; }
+  .view-actions .btn, .dashboard__header-actions .btn, .card__actions .btn { flex: 1 1 auto; }
+}
+
+/* respect reduced motion everywhere (step animations + non-essential transitions) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
