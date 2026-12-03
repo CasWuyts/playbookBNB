@@ -254,7 +254,7 @@ function renderArrows(arrows) {
     const y2 = clampCoord(arrow.to.y);
     const label = `${ARROW_LABELS[type]} arrow ${index + 1} from ${x1},${y1} to ${x2},${y2}`;
 
-    const group = svgEl("g", { class: `court-arrow court-arrow--${type}`, role: "img", "aria-label": label });
+    const group = svgEl("g", { class: `court-arrow court-arrow--${type}`, role: "img", "aria-label": label, "data-arrow-index": index });
     setTitle(group, label);
 
     const cls = `court-arrow__line court-arrow__line--${type}`;

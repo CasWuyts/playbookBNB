@@ -532,3 +532,35 @@ ul {
 .editor-error[hidden] { display: none; }
 textarea.field-input, .field textarea { min-height: 72px; resize: vertical; font: inherit; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
 .field select.field-input, .field input[type="text"].field-input, .field input.field-input { min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit; background: var(--surface); color: var(--ink); }
+
+
+/* --- Drawing tools + undo (PB-006) -------------------------------------- */
+
+.editor-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.tool {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tool[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tool:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.tool:disabled, .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.arrow-legend { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-2) 0; color: var(--muted); font-size: 0.9rem; }
+.arrow-legend__item { display: inline-flex; align-items: center; gap: var(--space-1); }
+.arrow-legend__swatch { display: inline-block; width: 28px; height: 0; border-top: 2px solid var(--ink); }
+.arrow-legend__swatch--pass { border-top-style: solid; }
+.arrow-legend__swatch--cut { border-top-style: dashed; border-color: var(--success); }
+.arrow-legend__swatch--screen { border-top-style: solid; border-color: var(--muted); position: relative; }
+.arrow-legend__swatch--screen::after { content: ""; position: absolute; right: 0; top: -5px; width: 0; height: 8px; border-right: 2px solid var(--muted); }
+
+.court.is-drawing { cursor: crosshair; }
+.court-arrow { cursor: pointer; }
+.court-arrow.is-selected .court-arrow__line { stroke-width: 1.4; }
+.court-arrow.is-selected { outline: none; }
+.court-arrow.is-selected::after { content: ""; }

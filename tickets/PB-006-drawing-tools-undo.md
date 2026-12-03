@@ -3,7 +3,7 @@ id: PB-006
 title: "Drawing tools (pass/cut/screen) + undo"
 type: feature
 priority: P1
-status: in progress
+status: done
 depends_on: [PB-005]
 ---
 
@@ -17,14 +17,14 @@ As a coach, I want to draw movement arrows and undo mistakes, so that the play r
 
 ## Acceptance criteria
 
-- [ ] Toolbar offers: Move, Pass, Cut, Screen.
-- [ ] Click-drag (or tap-start/tap-end) on the court creates an arrow from start to end.
-- [ ] Pass = solid line, Cut = dashed line, Screen = line ending in a perpendicular bar; styles are visually distinct and legible.
-- [ ] Endpoints optionally snap to nearby players within a small radius.
-- [ ] Selecting an arrow shows it as selected; Delete/Backspace removes it.
-- [ ] Undo (button and Ctrl/Cmd+Z) reverts the last action: arrow added/removed, player moved, ball moved.
-- [ ] Arrows persist with the current step and render in the player view.
-- [ ] A small legend explains arrow types.
+- [x] Toolbar offers: Move, Pass, Cut, Screen.
+- [x] Click-drag (or tap-start/tap-end) on the court creates an arrow from start to end.
+- [x] Pass = solid line, Cut = dashed line, Screen = line ending in a perpendicular bar; styles are visually distinct and legible.
+- [x] Endpoints optionally snap to nearby players within a small radius.
+- [x] Selecting an arrow shows it as selected; Delete/Backspace removes it.
+- [x] Undo (button and Ctrl/Cmd+Z) reverts the last action: arrow added/removed, player moved, ball moved.
+- [x] Arrows persist with the current step and render in the player view.
+- [x] A small legend explains arrow types.
 
 ## Implementation notes
 
