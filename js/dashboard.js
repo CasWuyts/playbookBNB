@@ -5,6 +5,7 @@ import {
   exportPlays,
   getPlays,
   importPlays,
+  resetToSeed,
 } from "./storage.js";
 
 /**
@@ -72,7 +73,8 @@ export function renderCoachDashboard(container, { onNewPlay, onEdit, onOpen } = 
   headerActions.append(
     makeButton("New play", "btn btn--primary", () => onNewPlay?.()),
     makeButton("Export all", "btn btn--ghost", exportAll),
-    makeButton("Import JSON", "btn btn--ghost", () => fileInput.click())
+    makeButton("Import JSON", "btn btn--ghost", () => fileInput.click()),
+    makeButton("Restore sample plays", "btn btn--ghost", restoreSamplePlays)
   );
   const fileInput = makeElement("input");
   fileInput.type = "file";
@@ -182,6 +184,17 @@ export function renderCoachDashboard(container, { onNewPlay, onEdit, onOpen } = 
     if (!confirm(`Delete "${play.title}"? This cannot be undone.`)) return;
     deletePlay(play.id);
     showMessage(`Deleted "${play.title}".`, "success");
+  }
+
+  // PB-010 restore sample plays with confirmation
+  async function restoreSamplePlays() {
+    if (!confirm("Restore sample plays? This replaces all current plays with the original sample plays.")) return;
+    try {
+      await resetToSeed();
+      showMessage("Restored sample plays.", "success");
+    } catch (error) {
+      showMessage(`Could not restore sample plays. ${error?.message ?? ""}`.trim(), "error");
+    }
   }
 
   // --- export / import ---

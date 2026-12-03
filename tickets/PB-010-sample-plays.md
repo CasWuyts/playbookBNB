@@ -3,7 +3,7 @@ id: PB-010
 title: "Seed sample plays and onboarding empty states"
 type: feature
 priority: P1
-status: in progress
+status: done
 depends_on: [PB-002]
 ---
 
@@ -17,11 +17,11 @@ As a first-time user, I want example plays, so that I understand what a play loo
 
 ## Acceptance criteria
 
-- [ ] `data/seed-plays.json` contains at least four realistic plays with 2–4 steps each, e.g. Pick and Roll, Horns Set, 3-2 Zone, Baseline Inbound.
-- [ ] Every seed play validates against the data model and uses sensible normalized court positions.
-- [ ] First run loads the seeds exactly once; user edits/deletions are not overwritten on later visits.
-- [ ] Coach settings (or dashboard menu) offers "Restore sample plays" with confirmation.
-- [ ] Different empty states for coach ("Create your first play") and player ("No plays yet — ask your coach").
+- [x] `data/seed-plays.json` contains at least four realistic plays with 2–4 steps each, e.g. Pick and Roll, Horns Set, 3-2 Zone, Baseline Inbound.
+- [x] Every seed play validates against the data model and uses sensible normalized court positions.
+- [x] First run loads the seeds exactly once; user edits/deletions are not overwritten on later visits.
+- [x] Coach settings (or dashboard menu) offers "Restore sample plays" with confirmation.
+- [x] Different empty states for coach ("Create your first play") and player ("No plays yet — ask your coach").
 
 ## Implementation notes
 
