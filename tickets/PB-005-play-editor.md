@@ -3,7 +3,7 @@ id: PB-005
 title: "Play editor: create play, drag players, save"
 type: feature
 priority: P0
-status: backlog
+status: in progress
 depends_on: [PB-002, PB-004]
 ---
 

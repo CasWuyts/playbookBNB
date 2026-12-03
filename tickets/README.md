@@ -28,7 +28,7 @@ Ticket IDs are `PB-NNN` and are never reused. Dependencies use ticket IDs.
 | [PB-002](PB-002-data-model-storage.md) | Play data model + localStorage storage layer | feature | P0 | done | PB-001 |
 | [PB-003](PB-003-roles-coach-gate.md) | Role selection and coach gate (soft PIN) | feature | P1 | done | PB-001 |
 | [PB-004](PB-004-court-rendering.md) | Responsive SVG court + player/ball/arrow rendering | feature | P0 | done | PB-001, PB-002 |
-| [PB-005](PB-005-play-editor.md) | Play editor: create play, drag players, save | feature | P0 | backlog | PB-002, PB-004 |
+| [PB-005](PB-005-play-editor.md) | Play editor: create play, drag players, save | feature | P0 | in progress | PB-002, PB-004 |
 | [PB-006](PB-006-drawing-tools-undo.md) | Drawing tools (pass/cut/screen) + undo | feature | P1 | backlog | PB-005 |
 | [PB-007](PB-007-steps-playback.md) | Multi-step plays and step-through playback | feature | P1 | backlog | PB-005, PB-006 |
 | [PB-008](PB-008-coach-dashboard.md) | Coach dashboard: list, search, duplicate, delete, import/export | feature | P0 | backlog | PB-002, PB-005 |
