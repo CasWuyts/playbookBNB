@@ -3,7 +3,7 @@ id: PB-004
 title: "Responsive SVG court + player/ball/arrow rendering"
 type: feature
 priority: P0
-status: backlog
+status: in progress
 depends_on: [PB-001, PB-002]
 ---
 
