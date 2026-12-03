@@ -3,7 +3,7 @@ id: PB-012
 title: "QA, documentation and release"
 type: qa
 priority: P1
-status: backlog
+status: in progress
 depends_on: [PB-001, PB-002, PB-003, PB-004, PB-005, PB-006, PB-007, PB-008, PB-009, PB-010, PB-011]
 ---
 

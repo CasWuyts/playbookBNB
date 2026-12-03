@@ -35,7 +35,7 @@ Ticket IDs are `PB-NNN` and are never reused. Dependencies use ticket IDs.
 | [PB-009](PB-009-player-view.md) | Player read-only view with step controls | feature | P0 | done | PB-004, PB-007 |
 | [PB-010](PB-010-sample-plays.md) | Seed sample plays and onboarding empty states | feature | P1 | done | PB-002 |
 | [PB-011](PB-011-responsive-accessibility.md) | Responsive, touch and accessibility polish | ux | P1 | done | PB-005, PB-008, PB-009 |
-| [PB-012](PB-012-qa-release.md) | QA, documentation and release | qa | P1 | backlog | all |
+| [PB-012](PB-012-qa-release.md) | QA, documentation and release | qa | P1 | in progress | all |
 
 ## Milestones
 
