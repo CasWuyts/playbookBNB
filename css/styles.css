@@ -515,3 +515,20 @@ ul {
 @media (prefers-reduced-motion: reduce) {
   .court * { transition: none !important; animation: none !important; }
 }
+
+
+/* --- Play editor (PB-005) ----------------------------------------------- */
+
+.editor { display: grid; gap: var(--space-3); }
+.editor-form { display: grid; gap: var(--space-3); }
+.field { display: grid; gap: var(--space-1); }
+.field-label { font-weight: 600; }
+.editor-court { max-width: 520px; }
+.court-host { width: 100%; }
+.court.is-dragging { touch-action: none; cursor: grabbing; }
+.court-player { cursor: grab; }
+.editor-actions { margin-top: var(--space-2); }
+.editor-error { color: #b00020; }
+.editor-error[hidden] { display: none; }
+textarea.field-input, .field textarea { min-height: 72px; resize: vertical; font: inherit; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.field select.field-input, .field input[type="text"].field-input, .field input.field-input { min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit; background: var(--surface); color: var(--ink); }

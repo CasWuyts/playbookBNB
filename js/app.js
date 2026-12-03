@@ -5,6 +5,7 @@ import {
   initStorage,
   subscribe,
 } from "./storage.js";
+import { renderEditor } from "./editor.js";
 import {
   ROLES,
   SOFT_GATE_NOTICE,
@@ -129,13 +130,8 @@ function renderPlaybookSummary() {
 function renderCoachOnlyActions() {
   const wrap = makeElement("div", "coach-actions");
   if (!can("create")) return wrap; // players see nothing
-  // Placeholder until PB-005/PB-008 ship the editor and dashboard.
-  const note = makeElement(
-    "p",
-    "muted",
-    "Coach tools (new play, edit, duplicate, delete) arrive in PB-005/PB-008."
-  );
-  wrap.append(note);
+  // New play entry point (PB-005); full dashboard in PB-008.
+  wrap.append(makeButton("New play", "btn btn--primary", () => navigate("/coach/new")));
   return wrap;
 }
 
@@ -252,8 +248,30 @@ function renderCoachHome() {
     })
   );
 
-  viewEl.append(eyebrow, heading, lede, actions, renderCoachOnlyActions(), renderPlaybookSummary());
+  viewEl.append(eyebrow, heading, lede, actions, renderCoachOnlyActions(), renderPlaybookSummary(), renderCoachEditList());
   appendSoftGate();
+}
+
+// Per-play Edit entry (PB-005). Full dashboard list/actions in PB-008.
+function renderCoachEditList() {
+  const plays = getPlays();
+  const wrap = makeElement("section", "preview-section coach-edit-list");
+  wrap.append(makeElement("h2", "section-title", "Edit a play"));
+  if (plays.length === 0) {
+    wrap.append(makeElement("p", "empty-state", "No plays yet. Create your first play."));
+    return wrap;
+  }
+  const list = makeElement("ul", "play-preview-list");
+  for (const play of plays) {
+    const item = makeElement("li", "play-preview");
+    item.append(makeElement("span", "play-preview__title", play.title));
+    const edit = makeButton("Edit", "btn btn--ghost", () => navigate(`/coach/edit/${encodeURIComponent(play.id)}`));
+    edit.setAttribute("aria-label", `Edit ${play.title}`);
+    item.append(edit);
+    list.append(item);
+  }
+  wrap.append(list);
+  return wrap;
 }
 
 // ---- Player area ----------------------------------------------------------
@@ -322,7 +340,7 @@ function render() {
   }
 
   if (isCoach()) {
-    renderCoachHome();
+    renderCoachRoute(route);
   } else if (isPlayer()) {
     renderPlayerHome();
   } else {
@@ -330,6 +348,31 @@ function render() {
   }
 
   updateStatus();
+}
+
+function renderCoachRoute(route) {
+  // PB-005 editor routes (coach-only; guard already applied).
+  if (route === "/coach/new") {
+    renderEditorView(null);
+    return;
+  }
+  const editMatch = route.match(/^\/coach\/edit\/(.+)$/);
+  if (editMatch) {
+    renderEditorView(decodeURIComponent(editMatch[1]));
+    return;
+  }
+  renderCoachHome();
+}
+
+function renderEditorView(playId) {
+  viewEl.replaceChildren();
+  const host = makeElement("div", "editor-host");
+  viewEl.append(host);
+  renderEditor(host, {
+    playId,
+    onSaved: () => navigate("/coach"),
+    onCancel: () => navigate("/coach"),
+  });
 }
 
 function updateStatus() {
