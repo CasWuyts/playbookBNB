@@ -3,7 +3,7 @@ id: PB-010
 title: "Seed sample plays and onboarding empty states"
 type: feature
 priority: P1
-status: backlog
+status: in progress
 depends_on: [PB-002]
 ---
 
