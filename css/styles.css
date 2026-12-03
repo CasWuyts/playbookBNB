@@ -328,3 +328,102 @@ ul {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* --- Role picker + coach gate (PB-003) ---------------------------------- */
+
+.view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover { border-color: var(--brand); }
+.btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn--primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.btn--primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+
+.btn--ghost { background: transparent; }
+
+.role-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.role-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.role-choice:hover { border-color: var(--brand); }
+.role-choice:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.pin-form {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 320px;
+  margin: var(--space-3) 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.field-label { font-weight: 600; }
+.field-input {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+}
+.field-input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+
+.field-error { color: #b00020; font-weight: 600; min-height: 1.2em; }
+.field-error[hidden] { display: none; }
+
+.soft-gate-notice {
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.coach-actions { margin: var(--space-3) 0; }
+.muted { color: var(--muted); }

@@ -35,9 +35,10 @@ Any static server works, for example `npx serve .`.
 ├── css/
 │   └── styles.css        Base design system and layout
 ├── js/
-│   ├── config.js         Constants, categories, limits
+│   ├── config.js         Constants, categories, limits, coach PIN
 │   ├── storage.js        Play model, validation, localStorage CRUD
-│   └── app.js            Entry point, boot and current placeholder view
+│   ├── roles.js          Role selection + coach gate; shared guard functions
+│   └── app.js            Entry point, boot, routing and views
 ├── data/
 │   └── seed-plays.json   Sample plays loaded on first run
 ├── assets/               Static images and the favicon
@@ -77,7 +78,18 @@ The sample plays will be seeded again on reload.
 
 Mobile-first, keyboard-focus styles and reduced-motion support are part of the base styles. Target browsers are current Chrome, Edge, Firefox and Safari.
 
+## Roles & coach gate (PB-003)
+
+On first visit you pick a role:
+
+- **Player** — read-only view. No create/edit/duplicate/delete actions; coach-only routes are blocked.
+- **Coach** — asks for a PIN, then unlocks the coach area. **Default PIN is `1234`** (set in `js/config.js`, `COACH_PIN`). **Exit coach mode** returns to the role picker.
+
+Role is kept in `sessionStorage` under `playbookbnb.role`, so a refresh keeps your mode but closing the tab resets it.
+
+Access checks live in one module, `js/roles.js`, via shared guards (`can(action)`, `canAccess(route)`, `requireCoach`). Player mode hides coach-only actions and blocks coach-only views.
+
 ## Known limitations
 
 - No backend: plays live only in this browser. Export/import (coach dashboard) will be the way to move data.
-- No real authentication. The planned coach PIN gate is a UI convenience, not security.
+- **Soft security only.** The coach PIN is in frontend code and anyone can read it; the role flag is client-side. The coach gate is a UI convenience, **not real authentication or security**.

@@ -1,6 +1,9 @@
 export const APP_NAME = "PlaybookBNB";
 export const APP_VERSION = "0.1.0";
 
+/** Soft coach gate PIN (PB-003). Client-side only; not real security. */
+export const COACH_PIN = "1234";
+
 /** Versioned localStorage key. Bump the version for breaking model changes. */
 export const STORAGE_KEY = "playbookbnb.plays.v1";
 export const STORAGE_VERSION = 1;
