@@ -564,3 +564,26 @@ textarea.field-input, .field textarea { min-height: 72px; resize: vertical; font
 .court-arrow.is-selected .court-arrow__line { stroke-width: 1.4; }
 .court-arrow.is-selected { outline: none; }
 .court-arrow.is-selected::after { content: ""; }
+
+
+/* --- Multi-step + playback (PB-007) ------------------------------------- */
+
+.step-strip { display: grid; gap: var(--space-2); margin: var(--space-3) 0; }
+.step-strip__list { display: flex; flex-wrap: wrap; gap: var(--space-1); counter-reset: step; }
+.step-chip { display: inline-flex; }
+.step-chip__select {
+  min-width: 44px; min-height: 44px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); font: inherit; font-weight: 600; cursor: pointer;
+}
+.step-chip.is-current .step-chip__select { background: var(--brand); border-color: var(--brand); color: #fff; }
+.step-chip__select[aria-current="step"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.step-chip__select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.step-strip__controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.step-strip__hint { font-size: 0.9rem; }
+
+.play-detail { display: grid; gap: var(--space-3); }
+.play-detail__court { max-width: 560px; }
+.playback-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.step-indicator { font-weight: 600; }
+.step-note { color: var(--muted); }

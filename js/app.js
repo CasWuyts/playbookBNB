@@ -6,6 +6,7 @@ import {
   subscribe,
 } from "./storage.js";
 import { renderEditor } from "./editor.js";
+import { renderPlayDetail } from "./playback.js";
 import {
   ROLES,
   SOFT_GATE_NOTICE,
@@ -323,6 +324,10 @@ function renderBlocked(route) {
 }
 
 function render() {
+  // clear any running playback timer when re-rendering / leaving the view
+  activePlayback?.destroy();
+  activePlayback = null;
+
   // Player/coach data is shared; render is read-only for players.
   if (!hasChosenRole()) {
     renderRolePicker();
@@ -339,6 +344,14 @@ function render() {
     return;
   }
 
+  // PB-007 play detail + playback (shared renderer; PB-009 reuses for players)
+  const playMatch = route.match(/^\/play\/(.+)$/);
+  if (playMatch) {
+    renderPlayDetailView(decodeURIComponent(playMatch[1]));
+    updateStatus();
+    return;
+  }
+
   if (isCoach()) {
     renderCoachRoute(route);
   } else if (isPlayer()) {
@@ -348,6 +361,25 @@ function render() {
   }
 
   updateStatus();
+}
+
+let activePlayback = null;
+
+function renderPlayDetailView(playId) {
+  // clear any running playback timer when (re)entering the view
+  activePlayback?.destroy();
+  activePlayback = null;
+  viewEl.replaceChildren();
+  const play = getPlays().find((p) => p.id === playId);
+  if (!play) {
+    viewEl.append(
+      makeElement("h1", "view-title", "Play not found"),
+      makeElement("p", "view-lede", "That play doesn't exist."),
+      makeButton("Back", "btn btn--ghost", () => navigate(isCoach() ? "/coach" : "/player"))
+    );
+    return;
+  }
+  activePlayback = renderPlayDetail(viewEl, play, { readonly: true });
 }
 
 function renderCoachRoute(route) {
