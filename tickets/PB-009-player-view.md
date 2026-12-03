@@ -3,7 +3,7 @@ id: PB-009
 title: "Player read-only view with step controls"
 type: feature
 priority: P0
-status: backlog
+status: in progress
 depends_on: [PB-004, PB-007]
 ---
 
