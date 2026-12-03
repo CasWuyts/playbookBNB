@@ -3,7 +3,7 @@ id: PB-003
 title: "Role selection and coach gate (soft PIN)"
 type: feature
 priority: P1
-status: backlog
+status: in progress
 depends_on: [PB-001]
 ---
 
