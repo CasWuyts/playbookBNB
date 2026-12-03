@@ -3,7 +3,7 @@ id: PB-008
 title: "Coach dashboard: list, search, duplicate, delete, import/export"
 type: feature
 priority: P0
-status: backlog
+status: in progress
 depends_on: [PB-002, PB-005]
 ---
 
