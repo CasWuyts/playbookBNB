@@ -38,6 +38,7 @@ Any static server works, for example `npx serve .`.
 │   ├── config.js         Constants, categories, limits, coach PIN
 │   ├── storage.js        Play model, validation, localStorage CRUD
 │   ├── roles.js          Role selection + coach gate; shared guard functions
+│   ├── court.js          Pure SVG court + player/ball/arrow rendering (renderCourt)
 │   └── app.js            Entry point, boot, routing and views
 ├── data/
 │   └── seed-plays.json   Sample plays loaded on first run

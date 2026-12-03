@@ -3,7 +3,7 @@ id: PB-004
 title: "Responsive SVG court + player/ball/arrow rendering"
 type: feature
 priority: P0
-status: in progress
+status: done
 depends_on: [PB-001, PB-002]
 ---
 
@@ -17,14 +17,14 @@ As a coach or player, I want a clear basketball court with players and movement,
 
 ## Acceptance criteria
 
-- [ ] `js/court.js` exposes `renderCourt(container, { players, ball, arrows, readonly })`.
-- [ ] SVG uses a `0 0 100 100` viewBox so positions map directly to the data model.
-- [ ] Court markings: boundary, half-court line and circle, two hoops/backboards, paint/key, free-throw circles, three-point arcs and corner threes.
-- [ ] Players render as circles with a visible label/number; ball renders as a distinct marker (with holder indication).
-- [ ] Arrow types render distinctly: pass = solid, cut = dashed, screen = T-bar end.
-- [ ] Court scales to its container width without distortion or layout shift; works at 360 px and 1440 px.
-- [ ] Players and arrows expose accessible names (`<title>` / `aria-label`) and do not rely on color alone.
-- [ ] Rendering is pure (no storage access); caller supplies state.
+- [x] `js/court.js` exposes `renderCourt(container, { players, ball, arrows, readonly })`.
+- [x] SVG uses a `0 0 100 100` viewBox so positions map directly to the data model.
+- [x] Court markings: boundary, half-court line and circle, two hoops/backboards, paint/key, free-throw circles, three-point arcs and corner threes.
+- [x] Players render as circles with a visible label/number; ball renders as a distinct marker (with holder indication).
+- [x] Arrow types render distinctly: pass = solid, cut = dashed, screen = T-bar end.
+- [x] Court scales to its container width without distortion or layout shift; works at 360 px and 1440 px.
+- [x] Players and arrows expose accessible names (`<title>` / `aria-label`) and do not rely on color alone.
+- [x] Rendering is pure (no storage access); caller supplies state.
 
 ## Implementation notes
 

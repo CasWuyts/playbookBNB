@@ -427,3 +427,91 @@ ul {
 
 .coach-actions { margin: var(--space-3) 0; }
 .muted { color: var(--muted); }
+
+
+/* --- Court rendering (PB-004) ------------------------------------------- */
+
+.court {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--court-bg, #f3ead9);
+  border-radius: var(--radius-sm);
+  overflow: visible;
+
+  /* themeable court colors */
+  --court-line-color: #1f252c;
+  --court-line-width: 0.5;
+  --court-player-fill: var(--brand, #e8590c);
+  --court-player-stroke: #1f252c;
+  --court-player-text: #fff;
+  --court-ball-fill: #e8590c;
+  --court-ball-stroke: #1f252c;
+  --court-arrow-pass: #1f252c;
+  --court-arrow-cut: #2f7d4f;
+  --court-arrow-screen: #5e6873;
+  --court-holder-ring: #ffd23f;
+}
+
+.court-bg { fill: var(--court-bg, #f3ead9); }
+
+.court-markings .court-line,
+.court-end .court-line {
+  stroke: var(--court-line-color);
+  stroke-width: var(--court-line-width);
+  vector-effect: non-scaling-stroke;
+}
+.court-dot { fill: var(--court-line-color); }
+.court-backboard { stroke-width: 1; }
+.court-hoop { stroke-width: 0.7; }
+.court-boundary { stroke-width: 0.8; }
+
+/* Players */
+.court-player__dot {
+  fill: var(--court-player-fill);
+  stroke: var(--court-player-stroke);
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+.court-player__label {
+  fill: var(--court-player-text);
+  font-size: 4px;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+}
+.court-player__holder-ring {
+  stroke: var(--court-holder-ring);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.court-player__ball-badge { fill: var(--court-ball-fill); font-size: 3px; pointer-events: none; }
+
+/* Ball */
+.court-ball__dot {
+  fill: var(--court-ball-fill);
+  stroke: var(--court-ball-stroke);
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+.court-ball__seam { stroke: var(--court-ball-stroke); stroke-width: 0.4; vector-effect: non-scaling-stroke; }
+
+/* Arrows */
+.court-arrow__line {
+  stroke-width: 0.7;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+.court-arrow--pass .court-arrow__line { stroke: var(--court-arrow-pass); }
+.court-arrow--cut .court-arrow__line { stroke: var(--court-arrow-cut); stroke-dasharray: 2 1.5; }
+.court-arrow--cut .court-arrow__tbar { stroke-dasharray: none; }
+.court-arrow--screen .court-arrow__line { stroke: var(--court-arrow-screen); }
+.court-arrowhead__fill { fill: currentColor; }
+.court-arrowhead--pass { color: var(--court-arrow-pass); }
+.court-arrowhead--cut { color: var(--court-arrow-cut); }
+
+@media (prefers-reduced-motion: reduce) {
+  .court * { transition: none !important; animation: none !important; }
+}
