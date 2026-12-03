@@ -3,7 +3,7 @@ id: PB-002
 title: "Play data model + localStorage storage layer"
 type: feature
 priority: P0
-status: backlog
+status: done
 depends_on: [PB-001]
 ---
 
@@ -41,13 +41,13 @@ Coordinates are normalized `0–100` on the court, independent of screen size.
 
 ## Acceptance criteria
 
-- [ ] `js/storage.js` exports: `getPlays`, `getPlay`, `createPlay`, `updatePlay`, `deletePlay`, `duplicatePlay`, `exportPlays`, `importPlays`, `resetToSeed`.
-- [ ] Plays persist under a versioned key (`playbookbnb.plays.v1`) and survive reload.
-- [ ] First run seeds from `data/seed-plays.json`; later runs never overwrite user data.
-- [ ] IDs use `crypto.randomUUID()` with a fallback for older browsers.
-- [ ] Corrupt/invalid JSON in localStorage falls back to seed data with a console warning instead of crashing.
-- [ ] `importPlays` validates shape and reports errors without wiping existing plays.
-- [ ] `createdAt`/`updatedAt` are set by the storage layer, not by callers.
+- [x] `js/storage.js` exports: `getPlays`, `getPlay`, `createPlay`, `updatePlay`, `deletePlay`, `duplicatePlay`, `exportPlays`, `importPlays`, `resetToSeed`.
+- [x] Plays persist under a versioned key (`playbookbnb.plays.v1`) and survive reload.
+- [x] First run seeds from `data/seed-plays.json`; later runs never overwrite user data.
+- [x] IDs use `crypto.randomUUID()` with a fallback for older browsers.
+- [x] Corrupt/invalid JSON in localStorage falls back to seed data with a console warning instead of crashing.
+- [x] `importPlays` validates shape and reports errors without wiping existing plays.
+- [x] `createdAt`/`updatedAt` are set by the storage layer, not by callers.
 
 ## Implementation notes
 

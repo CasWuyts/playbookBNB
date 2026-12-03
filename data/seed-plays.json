@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "plays": [
+    {
+      "id": "seed-pick-and-roll",
+      "title": "Pick and Roll",
+      "description": "High ball screen with the big rolling to the rim.",
+      "category": "offense",
+      "createdAt": "2026-01-06T09:00:00.000Z",
+      "updatedAt": "2026-01-06T09:00:00.000Z",
+      "steps": [
+        {
+          "order": 1,
+          "players": [
+            { "id": "p1", "label": "1", "x": 32, "y": 50 },
+            { "id": "p2", "label": "2", "x": 42, "y": 16 },
+            { "id": "p3", "label": "3", "x": 42, "y": 84 },
+            { "id": "p4", "label": "4", "x": 24, "y": 64 },
+            { "id": "p5", "label": "5", "x": 16, "y": 70 }
+          ],
+          "ball": { "x": 32, "y": 50, "holderId": "p1" },
+          "arrows": [
+            { "type": "screen", "from": { "x": 24, "y": 64 }, "to": { "x": 29, "y": 56 } }
+          ],
+          "note": "1 brings the ball up while 4 steps up to set the high screen."
+        },
+        {
+          "order": 2,
+          "players": [
+            { "id": "p1", "label": "1", "x": 32, "y": 50 },
+            { "id": "p2", "label": "2", "x": 42, "y": 16 },
+            { "id": "p3", "label": "3", "x": 42, "y": 84 },
+            { "id": "p4", "label": "4", "x": 29, "y": 56 },
+            { "id": "p5", "label": "5", "x": 16, "y": 70 }
+          ],
+          "ball": { "x": 32, "y": 50, "holderId": "p1" },
+          "arrows": [
+            { "type": "cut", "from": { "x": 32, "y": 50 }, "to": { "x": 20, "y": 44 } },
+            { "type": "cut", "from": { "x": 29, "y": 56 }, "to": { "x": 12, "y": 56 } }
+          ],
+          "note": "1 turns the corner off the screen and 4 rolls hard to the rim."
+        },
+        {
+          "order": 3,
+          "players": [
+            { "id": "p1", "label": "1", "x": 20, "y": 44 },
+            { "id": "p2", "label": "2", "x": 42, "y": 16 },
+            { "id": "p3", "label": "3", "x": 42, "y": 84 },
+            { "id": "p4", "label": "4", "x": 12, "y": 56 },
+            { "id": "p5", "label": "5", "x": 16, "y": 70 }
+          ],
+          "ball": { "x": 12, "y": 56, "holderId": "p4" },
+          "arrows": [
+            { "type": "pass", "from": { "x": 20, "y": 44 }, "to": { "x": 12, "y": 56 } }
+          ],
+          "note": "1 hits 4 on the roll for a layup."
+        }
+      ]
+    },
+    {
+      "id": "seed-horns-set",
+      "title": "Horns Set",
+      "description": "Double elbow entry into a baseline cut and corner three.",
+      "category": "set",
+      "createdAt": "2026-01-06T09:05:00.000Z",
+      "updatedAt": "2026-01-06T09:05:00.000Z",
+      "steps": [
+        {
+          "order": 1,
+          "players": [
+            { "id": "p1", "label": "1", "x": 34, "y": 50 },
+            { "id": "p2", "label": "2", "x": 16, "y": 14 },
+            { "id": "p3", "label": "3", "x": 16, "y": 86 },
+            { "id": "p4", "label": "4", "x": 26, "y": 40 },
+            { "id": "p5", "label": "5", "x": 26, "y": 60 }
+          ],
+          "ball": { "x": 34, "y": 50, "holderId": "p1" },
+          "arrows": [
+            { "type": "pass", "from": { "x": 34, "y": 50 }, "to": { "x": 26, "y": 40 } }
+          ],
+          "note": "1 enters to 4 at the elbow. 2 and 3 hold the corners."
+        },
+        {
+          "order": 2,
+          "players": [
+            { "id": "p1", "label": "1", "x": 34, "y": 50 },
+            { "id": "p2", "label": "2", "x": 16, "y": 14 },
+            { "id": "p3", "label": "3", "x": 16, "y": 86 },
+            { "id": "p4", "label": "4", "x": 26, "y": 40 },
+            { "id": "p5", "label": "5", "x": 26, "y": 60 }
+          ],
+          "ball": { "x": 26, "y": 40, "holderId": "p4" },
+          "arrows": [
+            { "type": "cut", "from": { "x": 16, "y": 14 }, "to": { "x": 12, "y": 86 } },
+            { "type": "cut", "from": { "x": 16, "y": 86 }, "to": { "x": 32, "y": 84 } },
+            { "type": "cut", "from": { "x": 26, "y": 60 }, "to": { "x": 24, "y": 48 } }
+          ],
+          "note": "4 catches at the elbow. 2 cuts baseline, 3 lifts and 5 flashes to the high post."
+        },
+        {
+          "order": 3,
+          "players": [
+            { "id": "p1", "label": "1", "x": 34, "y": 50 },
+            { "id": "p2", "label": "2", "x": 12, "y": 86 },
+            { "id": "p3", "label": "3", "x": 32, "y": 84 },
+            { "id": "p4", "label": "4", "x": 26, "y": 40 },
+            { "id": "p5", "label": "5", "x": 24, "y": 48 }
+          ],
+          "ball": { "x": 12, "y": 86, "holderId": "p2" },
+          "arrows": [
+            { "type": "pass", "from": { "x": 26, "y": 40 }, "to": { "x": 12, "y": 86 } }
+          ],
+          "note": "4 skips to 2 in the corner for the three."
+        }
+      ]
+    },
+    {
+      "id": "seed-3-2-zone",
+      "title": "3-2 Zone",
+      "description": "Base 3-2 zone with ball-side shading and weak-side help.",
+      "category": "defense",
+      "createdAt": "2026-01-06T09:10:00.000Z",
+      "updatedAt": "2026-01-06T09:10:00.000Z",
+      "steps": [
+        {
+          "order": 1,
+          "players": [
+            { "id": "p1", "label": "1", "x": 30, "y": 38 },
+            { "id": "p2", "label": "2", "x": 30, "y": 62 },
+            { "id": "p3", "label": "3", "x": 18, "y": 20 },
+            { "id": "p4", "label": "4", "x": 18, "y": 80 },
+            { "id": "p5", "label": "5", "x": 12, "y": 50 }
+          ],
+          "ball": { "x": 40, "y": 50, "holderId": null },
+          "arrows": [
+            { "type": "pass", "from": { "x": 40, "y": 50 }, "to": { "x": 40, "y": 18 } }
+          ],
+          "note": "Base 3-2: guards up top, wings on the flanks, center protects the rim."
+        },
+        {
+          "order": 2,
+          "players": [
+            { "id": "p1", "label": "1", "x": 26, "y": 28 },
+            { "id": "p2", "label": "2", "x": 26, "y": 72 },
+            { "id": "p3", "label": "3", "x": 14, "y": 14 },
+            { "id": "p4", "label": "4", "x": 14, "y": 86 },
+            { "id": "p5", "label": "5", "x": 12, "y": 50 }
+          ],
+          "ball": { "x": 40, "y": 18, "holderId": null },
+          "arrows": [
+            { "type": "cut", "from": { "x": 30, "y": 62 }, "to": { "x": 22, "y": 50 } }
+          ],
+          "note": "On the wing pass the top guard shades the ball and the weak-side wing sinks toward the lane."
+        }
+      ]
+    },
+    {
+      "id": "seed-baseline-inbound",
+      "title": "Baseline Inbound",
+      "description": "Box stack inbound with a curl to the wing and a skip pass.",
+      "category": "inbound",
+      "createdAt": "2026-01-06T09:15:00.000Z",
+      "updatedAt": "2026-01-06T09:15:00.000Z",
+      "steps": [
+        {
+          "order": 1,
+          "players": [
+            { "id": "p1", "label": "1", "x": 2, "y": 50 },
+            { "id": "p2", "label": "2", "x": 18, "y": 30 },
+            { "id": "p3", "label": "3", "x": 16, "y": 34 },
+            { "id": "p4", "label": "4", "x": 14, "y": 38 },
+            { "id": "p5", "label": "5", "x": 12, "y": 42 }
+          ],
+          "ball": { "x": 2, "y": 50, "holderId": "p1" },
+          "arrows": [
+            { "type": "cut", "from": { "x": 18, "y": 30 }, "to": { "x": 24, "y": 58 } },
+            { "type": "screen", "from": { "x": 12, "y": 42 }, "to": { "x": 18, "y": 50 } }
+          ],
+          "note": "Box stack on the baseline. 1 looks for 2 curling off the top of the stack."
+        },
+        {
+          "order": 2,
+          "players": [
+            { "id": "p1", "label": "1", "x": 2, "y": 50 },
+            { "id": "p2", "label": "2", "x": 24, "y": 58 },
+            { "id": "p3", "label": "3", "x": 16, "y": 34 },
+            { "id": "p4", "label": "4", "x": 14, "y": 38 },
+            { "id": "p5", "label": "5", "x": 18, "y": 50 }
+          ],
+          "ball": { "x": 2, "y": 50, "holderId": "p1" },
+          "arrows": [
+            { "type": "cut", "from": { "x": 14, "y": 38 }, "to": { "x": 10, "y": 62 } }
+          ],
+          "note": "2 curls to the wing while 4 slips to the weak-side block."
+        },
+        {
+          "order": 3,
+          "players": [
+            { "id": "p1", "label": "1", "x": 2, "y": 50 },
+            { "id": "p2", "label": "2", "x": 24, "y": 58 },
+            { "id": "p3", "label": "3", "x": 16, "y": 34 },
+            { "id": "p4", "label": "4", "x": 10, "y": 62 },
+            { "id": "p5", "label": "5", "x": 18, "y": 50 }
+          ],
+          "ball": { "x": 24, "y": 58, "holderId": "p2" },
+          "arrows": [
+            { "type": "pass", "from": { "x": 2, "y": 50 }, "to": { "x": 24, "y": 58 } },
+            { "type": "cut", "from": { "x": 16, "y": 34 }, "to": { "x": 28, "y": 44 } }
+          ],
+          "note": "1 hits 2 at the wing for the open jumper."
+        }
+      ]
+    }
+  ]
+}

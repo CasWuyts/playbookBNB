@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e8590c" />
+    <meta
+      name="description"
+      content="PlaybookBNB — a basketball playbook maker where coaches create plays and players view them."
+    />
+    <title>PlaybookBNB — Basketball Playbook</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">PB</span>
+        <span class="brand-name">PlaybookBNB</span>
+      </div>
+
+      <nav class="app-nav" aria-label="Primary">
+        <span class="nav-item is-active" aria-current="page">Playbook</span>
+      </nav>
+    </header>
+
+    <main id="main" class="app-main" tabindex="-1">
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+
+    <footer class="app-footer">
+      <span id="app-status" role="status">Loading…</span>
+      <span class="app-version">v0.1.0</span>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

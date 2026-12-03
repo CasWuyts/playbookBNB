@@ -3,7 +3,7 @@ id: PB-001
 title: "Scaffold the plain HTML/CSS/JS app shell"
 type: chore
 priority: P0
-status: backlog
+status: done
 depends_on: []
 ---
 
@@ -17,13 +17,13 @@ As a developer, I want a minimal app shell that runs locally, so that every othe
 
 ## Acceptance criteria
 
-- [ ] Structure exists: `index.html`, `css/`, `js/`, `data/`, `assets/`, `README.md`.
-- [ ] `index.html` loads CSS/JS with relative paths and renders a header ("PlaybookBNB"), a main region, and a footer/status area.
-- [ ] App boots via a local static server (document `python -m http.server 8000`) with no build step.
-- [ ] Base layout uses CSS custom properties for colors/spacing and is mobile-first.
-- [ ] No external UI frameworks, CDNs or bundlers required.
-- [ ] Browser console shows no errors on load.
-- [ ] `README.md` explains how to run the app and lists the folder structure.
+- [x] Structure exists: `index.html`, `css/`, `js/`, `data/`, `assets/`, `README.md`.
+- [x] `index.html` loads CSS/JS with relative paths and renders a header ("PlaybookBNB"), a main region, and a footer/status area.
+- [x] App boots via a local static server (document `python -m http.server 8000`) with no build step.
+- [x] Base layout uses CSS custom properties for colors/spacing and is mobile-first.
+- [x] No external UI frameworks, CDNs or bundlers required.
+- [x] Browser console shows no errors on load.
+- [x] `README.md` explains how to run the app and lists the folder structure.
 
 ## Implementation notes
 
